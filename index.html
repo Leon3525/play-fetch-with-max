@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Fetch With Max!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+
+        <div id="title-screen" class="screen">
+            <h1>PLAY FETCH<br>WITH MAX!</h1>
+            <p style="font-size: 10px; color: #f1c40f; margin-top: 10px;">Interactive Learning Showcase</p>
+            <button class="retro-btn" id="start-btn" onclick="showScreen('rules-screen')">START GAME</button>
+        </div>
+
+        <div id="rules-screen" class="screen hidden">
+            <h2>HOW TO PLAY</h2>
+            <ul class="rules-list">
+                <li>Max is Leon's energetic 2-year-old Beagle. Help him stay healthy!</li>
+                <li>Answer 10 general knowledge questions to play fetch.</li>
+                <li><b>Keyboard Controls:</b> Keys <b>1-4</b> for choices, <b>Enter</b> for short responses, and <b>Spacebar</b> to lock the throw meter!</li>
+                <li>Get it RIGHT: The Throw Meter appears! Time your action on GREEN to throw far.</li>
+                <li>Get it WRONG: No throw! Max waits patiently for the next turn.</li>
+                <li>Goal: Help Max run at least 500 total yards across all 10 questions to win!</li>
+            </ul>
+            <button class="retro-btn" id="rules-btn" onclick="startGame()">LET'S GO!</button>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            
+            <div id="ui-dashboard">
+                <div id="q-counter">Question: 1 / 10</div>
+                <div class="ui-right-cluster">
+                    <div id="yard-counter">Total Distance: 0 / 500 yds</div>
+                    <button class="dashboard-restart-btn" onclick="startGame()">[R] RESTART</button>
+                </div>
+            </div>
+
+            <div id="field-zone">
+                <div class="yard-line" style="left: 0%;"></div>
+                <div class="yard-line" style="left: 20%;"></div>
+                <div class="yard-line" style="left: 40%;"></div>
+                <div class="yard-line" style="left: 60%;"></div>
+                <div class="yard-line" style="left: 80%;"></div>
+                <div class="yard-line" style="left: 100%;"></div>
+
+                <div id="owner-sprite" class="sprite">🧍</div> <div id="max-sprite" class="sprite">🐶</div>  <div id="ball-sprite">🎾</div>               <div id="meter-container" class="hidden">
+                    <div class="meter-zone zone-red"></div>
+                    <div class="meter-zone zone-green"></div>
+                    <div class="meter-zone zone-black"></div>
+                    <div id="meter-ticker"></div>
+                </div>
+            </div>
+
+            <div id="interaction-zone">
+                <div id="question-text" aria-live="polite">Loading question...</div>
+                <div id="input-container">
+                    </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
